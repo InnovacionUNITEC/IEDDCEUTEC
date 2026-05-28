@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenamiento Docente | Ecosistema CEUTEC</title>
+    <!-- Importando la tipografía oficial: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta de Colores Estricta CEUTEC */
+            --carmine: #93061E;
+            --crimson: #DF1B3B;
+            --vermilion: #E04332;
+            --bright-pink: #FF5F72;
+            --white: #FFFFFF;
+            --off-white: #FBFBFB;
+            --text-dark: #2B2B2B;
+            --text-gray: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Opción A: Enfoque Clásico y Limpio */
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Geometría de fondo sutil inspirada en el diamante */
+        .bg-geometry {
+            position: fixed;
+            top: -10vh;
+            right: -10vw;
+            width: 50vw;
+            height: 50vw;
+            background-color: var(--bright-pink);
+            opacity: 0.03; /* Muy sutil para mantener claridad */
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-geometry-2 {
+            position: fixed;
+            bottom: -20vh;
+            left: -10vw;
+            width: 70vw;
+            height: 70vw;
+            background-color: var(--crimson);
+            opacity: 0.02;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header & Logo Horizontal */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--carmine);
+            margin-bottom: 4rem;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* Isotipo Diamante CEUTEC */
+        .diamond-isotype {
+            width: 45px;
+            height: 45px;
+        }
+
+        .logotype {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--carmine);
+            text-transform: lowercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-bottom: 5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            /* Se desactiva el uppercase para mantener la Opción A: Capitalizado */
+            text-transform: none; 
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            color: var(--carmine);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        /* ========== SECCIÓN DE VIDEO ========== */
+        .video-section {
+            margin-bottom: 5rem;
+            display: grid;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .video-section {
+                grid-template-columns: 1fr 1.3fr;
+                gap: 4rem;
+            }
+        }
+
+        .video-text {
+            text-align: left;
+        }
+
+        .video-title {
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .video-title span {
+            color: var(--carmine);
+        }
+
+        .video-subtitle {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text-gray);
+            border-left: 4px solid var(--crimson);
+            padding-left: 1rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px 20px 20px 0; 
+        }
+
+        /* Acento geométrico lateral (Precisión del corte) */
+        .video-decorator {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 20px;
+            background-color: var(--vermilion);
+            z-index: 0;
+            clip-path: polygon(25px 0, 100% 0, calc(100% - 25px) 100%, 0 100%);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            height: 0;
+            z-index: 1;
+            background-color: var(--text-dark);
+            border: 4px solid var(--carmine);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Grid de Sesiones */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .sessions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tarjeta de Sesión (Diseño Opción A) */
+        .session-card {
+            background-color: var(--off-white);
+            border: 2px solid var(--carmine);
+            position: relative;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+            /* Cortes sutiles y elegantes inspirados en el diamante */
+            clip-path: polygon(
+                0 0, 
+                calc(100% - 20px) 0, 
+                100% 20px, 
+                100% 100%, 
+                20px 100%, 
+                0 calc(100% - 20px)
+            );
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--carmine);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .session-card:hover {
+            border-color: var(--carmine);
+        }
+
+        .session-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .session-number {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--crimson);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .session-card:hover .session-number {
+            color: var(--bright-pink);
+        }
+
+        .session-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--carmine);
+            transition: color 0.3s ease;
+        }
+
+        .session-card:hover .session-title {
+            color: var(--white);
+        }
+
+        .session-desc {
+            font-size: 1rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .session-card:hover .session-desc {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Botón Estilo Diamante */
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background-color: var(--crimson);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: max-content;
+            /* Corte asimétrico audaz pero limpio, cero sombras */
+            clip-path: polygon(15px 0, 100% 0, calc(100% - 15px) 100%, 0 100%);
+        }
+
+        .session-card:hover .btn-link {
+            background-color: var(--white);
+            color: var(--carmine);
+        }
+
+        .btn-link:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--carmine);
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Elementos Decorativos -->
+    <div class="bg-geometry"></div>
+    <div class="bg-geometry-2"></div>
+
+    <div class="container">
+        
+        <!-- Header con Identidad de Marca Estricta CEUTEC -->
+        <header>
+            <div class="brand-logo">
+                <!-- Construcción del Isotipo en forma de Diamante -->
+                <svg class="diamond-isotype" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,0 100,50 50,100 0,50" fill="#93061E" />
+                    <!-- Agregando facetas visuales sólidas para el balance armonioso -->
+                    <polygon points="50,0 100,50 50,50" fill="#DF1B3B" />
+                    <polygon points="0,50 50,50 50,100" fill="#E04332" />
+                </svg>
+                <div class="logotype">ceutec</div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Cambio de "Train the Trainers" a "Entrenamiento Docente" -->
+            <h1>Entrenamiento <span>Docente</span></h1>
+            <!-- Redacción actualizada dirigida hacia Docentes -->
+            <p>Ecosistema de Aprendizaje CEUTEC. Plataforma asincrónica para Docentes.</p>
+        </section>
+
+        <!-- ========== SECCIÓN DE VIDEO ========== -->
+        <section class="video-section">
+            <div class="video-text">
+                <h2 class="video-title">¿Qué es el <br><span>Ecosistema</span> de Aprendizaje CEUTEC?</h2>
+                <p class="video-subtitle">Este curso es para aprender a implementarlo en el aula.</p>
+            </div>
+            
+            <div class="video-wrapper">
+                <div class="video-decorator"></div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/WVr14XkPbEc?si=QfAMAlkJeeCoP3-D" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid de Recursos Asincrónicos -->
+        <main class="sessions-grid">
+
+            <article class="session-card">
+                <div>
+                    <div class="session-number">Sesión 1</div>
+                    <h2 class="session-title">El Ecosistema de Aprendizaje y el Nuevo Paradigma</h2>
+                    <p class="session-desc">Comprende la filosofía del Ecosistema de Aprendizaje, interioriza el Retrato del Aprendiz y domina el concepto de Las 3 Cs.</p>
+                </div>
+                <a href="https://capexfi25-30.netlify.app/ecosistemaunitec/sesion1/" target="_blank" class="btn-link">Ingresar al Módulo</a>
+            </article>
+
+            <article class="session-card">
+                <div>
+                    <div class="session-number">Sesión 2</div>
+                    <h2 class="session-title">Definiendo "El Porqué" y "El Qué"</h2>
+                    <p class="session-desc">Taller de Construcción del Planner. Deconstrucción del sílabo, La Gran Idea y Preguntas de Encuadre.</p>
+                </div>
+                <a href="https://capexfi25-30.netlify.app/ecosistemaunitec/sesion2/" target="_blank" class="btn-link">Ingresar al Módulo</a>
+            </article>
+
+            <article class="session-card">
+                <div>
+                    <div class="session-number">Sesión 3</div>
+                    <h2 class="session-title">Construyendo "La Evidencia"</h2>
+                    <p class="session-desc">Taller de Evaluación Auténtica y S.T.A.R. Feedback. Diseños GRASPS y cultura de retroalimentación.</p>
+                </div>
+                <a href="https://capexfi25-30.netlify.app/ecosistemaunitec/sesion3/" target="_blank" class="btn-link">Ingresar al Módulo</a>
+            </article>
+
+            <article class="session-card">
+                <div>
+                    <div class="session-number">Sesión 4</div>
+                    <h2 class="session-title">Planificando "El Cómo"</h2>
+                    <p class="session-desc">Secuencias de Aprendizaje (Connect, Construct, Contribute) y formación del Carácter en el Aula.</p>
+                </div>
+                <a href="https://capexfi25-30.netlify.app/ecosistemaunitec/sesion4/" target="_blank" class="btn-link">Ingresar al Módulo</a>
+            </article>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Universidad Tecnológica Centroamericana. Innovación Académica.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
